@@ -1,6 +1,4 @@
-                case '%':
-                    result = prev % curr;
-                    break;<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -210,8 +208,6 @@
             } else {
                 previousDisplay.textContent = previous;
             }
-            
-            // Update operator button states
             document.querySelectorAll('.operator').forEach(btn => {
                 btn.classList.remove('active');
             });
@@ -222,15 +218,12 @@
                 current = '0';
                 shouldResetScreen = false;
             }
-            
             if (num === '.' && current.includes('.')) return;
-            
             if (current === '0' && num !== '.') {
                 current = num;
             } else {
                 current += num;
             }
-            
             updateDisplay();
         }
 
@@ -238,7 +231,6 @@
             if (operator !== null && !shouldResetScreen) {
                 calculate();
             }
-            
             operator = op;
             previous = current;
             shouldResetScreen = true;
@@ -247,13 +239,10 @@
 
         function calculate() {
             if (operator === null || shouldResetScreen) return;
-            
             let result;
             const prev = parseFloat(previous);
             const curr = parseFloat(current);
-            
             if (isNaN(prev) || isNaN(curr)) return;
-            
             switch (operator) {
                 case '+':
                     result = prev + curr;
@@ -268,13 +257,13 @@
                 case '÷':
                     result = prev / curr;
                     break;
+                case '%':
+                    result = prev % curr;
+                    break;
                 default:
                     return;
             }
-            
-            // Round to avoid floating point errors
             result = Math.round(result * 100000000) / 100000000;
-            
             current = result.toString();
             operator = null;
             previous = '';
@@ -292,7 +281,6 @@
 
         function deleteNum() {
             if (current === '0' || shouldResetScreen) return;
-            
             current = current.slice(0, -1);
             if (current === '' || current === '-') {
                 current = '0';
@@ -311,6 +299,7 @@
                 e.preventDefault();
                 chooseOperator('÷');
             }
+            if (e.key === '%') chooseOperator('%');
             if (e.key === 'Enter' || e.key === '=') calculate();
             if (e.key === 'Escape') clearAll();
             if (e.key === 'Backspace') deleteNum();
